@@ -85,12 +85,14 @@ Google ADK (Python) · Gemini Live API (`gemini-3.8-live` / Vertex AI) · FastAP
 ```bash
 git clone [https://github.com/yavuzs-cakmak/live-soc-crisis-coach.git](https://github.com/yavuzs-cakmak/live-soc-crisis-coach.git)
 cd live-soc-crisis-coach
-```
+
 
 # Install dependencies and start the server (with Google Cloud / Vertex AI credentials)
 uv sync
 uv run uvicorn server.main:app --port 8080
+```
 
-Recommendations are for response guidance only; always validate critical isolation and access decisions with your team. When you're done, run ./lab/cleanup.sh to remove the cloud resources.
-
+> Recommendations are for response guidance only; always validate critical isolation and access decisions with your team. When you're done, run ./lab/cleanup.sh to remove the cloud resources.
+ 
+---
 This project was adapted from the Build a Voice Cooking Assistant with ADK workshop template organized as part of Virtual DevFest Türkiye.
