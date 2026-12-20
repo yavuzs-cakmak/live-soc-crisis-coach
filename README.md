@@ -11,7 +11,7 @@ https://github.com/user-attachments/assets/fda76c58-7401-4a65-987c-208d35514486
 
 ## Öne Çıkan Özellikler ve Araçlar
 
-Asistan, konuşma ve kamera akışı sırasında arka planda aşağıdaki araçları (tools) otomatik olarak orkestre eder:
+Asistan, konuşma ve kamera akışı sırasında arka planda aşağıdaki araçları otomatik olarak orkestre eder:
 
 * **`set_severity(level, reason)`:** Olay şiddetini `SEV1`–`SEV4` arasında belirler ve günceller.
 * **`record_ioc(indicator, kind, note)`:** Şüpheli IP, domain, hash, URL veya hesapları IOC olarak kaydeder.
