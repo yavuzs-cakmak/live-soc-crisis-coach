@@ -1,36 +1,41 @@
-# Sous Chef · a voice cooking assistant with ADK
+# Live SOC / Incident Response Crisis Coach
 
-Code for the workshop **Build a Voice Cooking Assistant with ADK** (Virtual DevFest Türkiye, 20 December 2026).
+Gerçek zamanlı sesli ve kameralı çalışan, aktif siber güvenlik olaylarında (DDoS, şüpheli outbound trafik, ransomware vb.) analisti adım adım yönlendiren bir SOC kriz koçu prototipi.
 
-You talk to Sous Chef while you cook. It finds a recipe from what you have, reads it one step at a time, sets timers, and can see your counter through a photo or the live camera. It runs on the Gemini Live API (`gemini-3.8-live` on Vertex AI) with [ADK](https://github.com/google/adk-python) 2.17.1, and deploys to Cloud Run.
+> **Not:** Güvenlik ve maliyet nedeniyle canlı demo kapatılmıştır; yerel kurulum adımları ve demo kaydı bu repoda paylaşılmıştır.
 
-**Follow the guide:** [omarcevi.dev/workshops/voice-cooking-assistant](https://omarcevi.dev/workshops/voice-cooking-assistant) (source: [guide/voice-cooking-assistant.md](guide/voice-cooking-assistant.md)).
+## Demo
 
-## Quick start (Cloud Shell)
+![Demo Ekran Görüntüsü](docs/demo.png)
+<!-- Veya GitHub Edit ekranına MP4 videoyu sürükleyip bırakarak oluşan linki buraya ekleyebilirsin. -->
 
-[![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/omarcevi/voice-cooking-assistant.git&cloudshell_git_branch=main&cloudshell_tutorial=tutorial.md&cloudshell_workspace=.&show=ide%2Cterminal)
+## Öne Çıkan Özellikler ve Araçlar
 
-The button clones the repo and opens the step-by-step tutorial in a side panel. Or by hand:
+Asistan, konuşma ve kamera akışı sırasında arka planda aşağıdaki araçları (tools) otomatik olarak orkestre eder:
+
+* **`set_severity(level, reason)`:** Olay şiddetini `SEV1`–`SEV4` arasında belirler ve günceller.
+* **`record_ioc(indicator, kind, note)`:** Şüpheli IP, domain, hash, URL veya hesapları IOC olarak kaydeder.
+* **`set_timer(minutes, label)`:** Paket yakalama (pcap), gözlem ve SLA süreleri için sayaç başlatır; süre dolduğunda otomatik devreye girer.
+* **Post-Mortem Raporu:** Oturum sonunda **Rapor İndir (.md)** butonuyla olay günlüğünü Markdown formatında dışa aktarır.
+
+## Proje Yapısı
+
+| Yol | Açıklama |
+| :--- | :--- |
+| `sous_chef/` | Ajan mantığı (`agent.py`) ve özel SOC araçları (`tools.py`) |
+| `server/` | FastAPI WebSocket sunucusu ve koyu temalı web arayüzü (`index.html`, `style.css`) |
+| `lab/` | Kurulum, Cloud Run deploy ve temizlik betikleri (`setup.sh`, `cleanup.sh`) |
+
+## Teknoloji Yığını
+
+Google ADK (Python) · Gemini Live API (`gemini-3.8-live` / Vertex AI) · FastAPI · WebSockets · Google Cloud Run
+
+## Yerel Kurulum
 
 ```bash
-git clone https://github.com/omarcevi/voice-cooking-assistant
-cd voice-cooking-assistant
-./lab/setup.sh
-./lab/step.sh 1
-```
+git clone [https://github.com/yavuzs-cakmak/live-soc-crisis-coach.git](https://github.com/yavuzs-cakmak/live-soc-crisis-coach.git)
+cd live-soc-crisis-coach
 
-Each step loads files with lines marked ✏️; the guide shows the code to type in their place. `./lab/step.sh N done` loads the finished code for step N.
-
-## What's where
-
-| Path | What |
-|---|---|
-| `sous_chef/` | The agent (`agent.py`), its tools and the recipe book (`recipes.json`) |
-| `server/` | FastAPI WebSocket server and the web page (voice, photos, camera, timers) |
-| `lab/` | `setup.sh`, `step.sh`, `check.sh`, `cleanup.sh`; `steps/` has each step's finished agent, `blanks/` the files with ✏️ gaps |
-| `guide/` | The workshop guide and its diagrams |
-| `tests/` | `uv run pytest` |
-
-No API keys: it uses Vertex AI with your Google Cloud project (`GOOGLE_GENAI_USE_ENTERPRISE=TRUE`). When you're done, `./lab/cleanup.sh` removes what the workshop created.
-
-The recipes and allergen notes are guidance only; always check the labels.
+# Bağımlılıkları kur ve sunucuyu başlat (Google Cloud / Vertex AI kimliği ile)
+uv sync
+uv run uvicorn server.main:app --port 8080
