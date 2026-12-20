@@ -39,3 +39,9 @@ cd live-soc-crisis-coach
 # Bağımlılıkları kur ve sunucuyu başlat (Google Cloud / Vertex AI kimliği ile)
 uv sync
 uv run uvicorn server.main:app --port 8080
+```
+
+> Öneriler yalnızca müdahale rehberidir; kritik izolasyon ve erişim kararlarını ekibinle doğrula. İşiniz bittiğinde bulut kaynaklarını `./lab/cleanup.sh` ile temizleyebilirsiniz.
+
+---
+*Bu proje, Virtual DevFest Türkiye kapsamında düzenlenen [Build a Voice Cooking Assistant with ADK](https://github.com/omarcevi/voice-cooking-assistant) workshop şablonundan uyarlanarak geliştirilmiştir.*
