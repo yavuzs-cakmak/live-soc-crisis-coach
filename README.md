@@ -95,4 +95,4 @@ uv run uvicorn server.main:app --port 8080
 > Recommendations are for response guidance only; always validate critical isolation and access decisions with your team. When you're done, run ./lab/cleanup.sh to remove the cloud resources.
  
 ---
-This project was adapted from the Build a Voice Cooking Assistant with ADK workshop template organized as part of Virtual DevFest Türkiye.
+This project was adapted from [Build a Voice Cooking Assistant with ADK](https://github.com/omarcevi/voice-cooking-assistant) workshop template organized as part of Virtual DevFest Türkiye.
