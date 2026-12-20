@@ -1,3 +1,11 @@
+
+
+https://github.com/user-attachments/assets/9633be01-db39-488c-a5e0-f0ea76f51785
+
+
+
+https://github.com/user-attachments/assets/fda76c58-7401-4a65-987c-208d35514486
+
 # Live SOC / Incident Response Crisis Coach
 
 Gerçek zamanlı sesli ve kameralı çalışan, aktif siber güvenlik olaylarında (DDoS, şüpheli outbound trafik, ransomware vb.) analisti adım adım yönlendiren bir SOC kriz koçu prototipi.
