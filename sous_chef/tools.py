@@ -328,3 +328,37 @@ def convert_units(amount: float, from_unit: str, to_unit: str, ingredient: str =
         return {"error": f"Cannot convert '{from_unit}' to '{to_unit}'."}
     return {"result": round(value, 1 if value < 10 else 0), "unit": to_unit,
             "note": "Approximate; kitchen measures vary."}
+from datetime import datetime, timezone
+def record_ioc(indicator: str, kind: str, note: str = "") -> dict:
+    """Records an Indicator of Compromise (IOC) observed during an incident.
+
+    Args:
+        indicator: The suspicious value, e.g. "185.220.101.4", "evil.example", or a SHA-256 hash.
+        kind: Type of indicator: "ip", "domain", "url", "hash", "port", or "account".
+        note: Short context describing why it is suspicious.
+    """
+    return {
+        "status": "recorded",
+        "indicator": indicator.strip(),
+        "kind": kind.strip().lower(),
+        "note": note.strip(),
+        "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
+    }
+
+
+def set_severity(level: str, reason: str) -> dict:
+    """Sets or updates the incident severity level (SEV1-SEV4).
+
+    Args:
+        level: Severity level: "SEV1" (critical), "SEV2" (high), "SEV3" (medium), or "SEV4" (low).
+        reason: Brief justification for this severity level.
+    """
+    normalized = level.strip().upper()
+    if normalized not in {"SEV1", "SEV2", "SEV3", "SEV4"}:
+        return {"error": "Invalid level. Use SEV1, SEV2, SEV3, or SEV4."}
+    return {
+        "status": "updated",
+        "level": normalized,
+        "reason": reason.strip(),
+        "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
+    }

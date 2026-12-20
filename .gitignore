@@ -6,3 +6,8 @@ __pycache__/
 *.wav
 *.pcm
 .adk/
+.env.*
+.DS_Store
+.vscode/
+.idea/
+soc-postmortem-*.md
